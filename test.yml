@@ -1,7 +1,0 @@
-name: test
-on: workflow_dispatch
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - run: curl -I -s https://skweezer.net/instagram-follower-count | head -n 1
