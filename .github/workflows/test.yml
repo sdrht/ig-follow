@@ -1,0 +1,39 @@
+name: test-browser
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install DrissionPage
+          sudo apt-get update
+          sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium
+      - run: |
+          cat > t.py << 'EOF'
+          from DrissionPage import ChromiumPage, ChromiumOptions
+          import time
+          
+          co = ChromiumOptions().auto_port()
+          co.set_argument('--no-sandbox')
+          co.set_argument('--headless=new')
+          co.set_argument('--disable-dev-shm-usage')
+          co.set_argument('--disable-blink-features=AutomationControlled')
+          co.set_user_agent('Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36')
+          
+          page = ChromiumPage(co)
+          page.get('https://skweezer.net/instagram-follower-count')
+          time.sleep(8)
+          html = page.html
+          print("TITLE:", page.title)
+          if "正在进行安全验证" in html or "Verify you are human" in html:
+              print("RESULT: BLOCKED")
+          else:
+              print("RESULT: PASSED")
+              print(html[:800])
+          page.quit()
+          EOF
+          python t.py
