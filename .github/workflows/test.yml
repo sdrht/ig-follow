@@ -1,0 +1,13 @@
+姓名: 测试云
+
+在……之上:
+workflow_dispatch:
+
+招聘:
+测试:
+run-on: ubuntu-最新
+步骤:
+      - 姓名: 检查网络
+跑: |
+          echo "Actions 正常运行"
+          curl -I -s https://skweezer.net/instagram-follower-count | head -n 1
